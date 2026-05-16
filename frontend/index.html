@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classroom Attention System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <h1><i data-feather="book-open"></i> Classroom Attention System</h1>
+                <p class="subtitle">Real-time Student Attention & Health Monitoring</p>
+            </div>
+            <div class="connection-status" id="connectionStatus">
+                <span class="status-indicator"></span>
+                <span id="connectionText">Connecting...</span>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left: Video Feed -->
+            <div class="video-section">
+                <div class="video-wrapper">
+                    <img id="videoFeed" src="" alt="Live Camera Feed" class="video-stream" />
+                    <div class="video-overlay">
+                        <button id="fullscreenBtn" class="icon-btn" title="Toggle Fullscreen">
+                            <i data-feather="maximize"></i>
+                        </button>
+                    </div>
+                    <div class="camera-placeholder" id="cameraPlaceholder" style="display: flex; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #f0f4f8; align-items: center; justify-content: center; border-radius: 10px;">
+                        <div style="text-align: center; color: #1e5db8;">
+                            <div style="font-size: 3em; margin-bottom: 10px;"><i data-feather="video-off"></i></div>
+                            <div style="font-size: 1.2em;">Camera is OFF</div>
+                            <div style="font-size: 0.9em; margin-top: 5px; color: #999999;">Click "Start Camera" to begin</div>
+                        </div>
+                    </div>
+                    <div class="loading" id="loading">
+                        <div class="spinner"></div>
+                        <p>Initializing Camera...</p>
+                    </div>
+                    <div class="error-message" id="errorMessage" style="display: none; color: red; padding: 20px; text-align: center;">
+                        <p id="errorText"></p>
+                    </div>
+                </div>
+                <div class="video-controls">
+                    <button id="toggleBtn" class="btn btn-primary"><i data-feather="camera"></i> Start Camera</button>
+                </div>
+            </div>
+
+            <!-- Right: Analytics Dashboard -->
+            <div class="analytics-section">
+                <!-- Overview Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i data-feather="users"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-label">Students</div>
+                            <div class="stat-value" id="totalStudents">0</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon"><i data-feather="check-circle"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-label">Attentive</div>
+                            <div class="stat-value" id="attentiveCount">0</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon"><i data-feather="heart"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-label">Health Good</div>
+                            <div class="stat-value" id="healthCount">0</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon"><i data-feather="pie-chart"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-label">Attention %</div>
+                            <div class="stat-value" id="attentivePercent">0%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Students List -->
+                <div class="students-panel">
+                    <h2>Student Details</h2>
+                    <div class="students-list" id="studentsList">
+                        <div class="empty-state">
+                            <p>Waiting for students...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal for Detailed View -->
+        <div id="detailModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalTitle">Student Details</h2>
+                    <button id="closeModal" class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- Detailed content will be injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script>
+        feather.replace();
+    </script>
+    <!-- Firebase SDK (Compat version) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+    <!-- Firebase Helper Functions -->
+    <script src="firebase.js"></script>
+    <!-- Main Application -->
+    <script src="script.js"></script>
+</body>
+</html>
+        </div>
+
+        <!-- Detailed View Modal -->
+        <div class="modal" id="detailModal">
+            <div class="modal-content">
+                <span class="close" id="closeModal">&times;</span>
+                <h2 id="modalTitle">Student Details</h2>
+                <div class="modal-body" id="modalBody"></div>
+            </div>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <span id="statusText">System Ready</span>
+            <span id="sessionTime">00:00 | Frame: <span id="frameCount">0</span></span>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script>
+        feather.replace();
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
